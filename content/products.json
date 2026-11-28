@@ -1,28 +1,6 @@
 {
   "products": [
     {
-      "name": "Gajra",
-      "cat": "Kundon",
-      "price": 55,
-      "salePrice": null,
-      "sizes": [],
-      "units": [
-        {
-          "unit": "gram",
-          "price": 55,
-          "salePrice": null,
-          "min": 1,
-          "step": 10
-        }
-      ],
-      "img": "/images/uploads/kundon1033.jpeg",
-      "images": [],
-      "emoji": "",
-      "soldOut": false,
-      "desc": "",
-      "code": "kundon1033"
-    },
-    {
       "name": "Churi",
       "cat": "Bangles",
       "price": 250,
@@ -91,6 +69,28 @@
       "soldOut": false,
       "desc": "Make it yours! 💕 This handmade hairband is designed the way you like it. Pick your favorite colors, add a name or a small charm, and we'll make it just for you.",
       "code": "hairband1031"
+    },
+    {
+      "name": "Gajra",
+      "cat": "Kundon",
+      "price": 55,
+      "salePrice": null,
+      "sizes": [],
+      "units": [
+        {
+          "unit": "gram",
+          "price": 55,
+          "salePrice": null,
+          "min": 1,
+          "step": 10
+        }
+      ],
+      "img": "/images/uploads/kundon1033.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "kundon1033"
     },
     {
       "name": "Churi",
