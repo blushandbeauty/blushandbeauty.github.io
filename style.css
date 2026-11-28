@@ -160,3 +160,6 @@ button.btn{cursor:pointer;font:inherit}
 .opay{font-size:.9rem;opacity:.8;white-space:pre-line;margin:0 0 1rem}
 .oerr{color:#c0224f;font-weight:600;margin:0 0 .8rem}
 .osend{width:100%}
+
+
+.qty .qin { width: 90px; text-align: center; font: inherit; padding: 8px; border: 1px solid #ddd; border-radius: 10px; }
