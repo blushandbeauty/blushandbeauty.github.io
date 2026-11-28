@@ -74,6 +74,18 @@ collections:
                 widget: list
                 required: false
                 field: { label: Size, name: size, widget: string }
+              - label: "Selling units (optional. Leave empty to sell by piece with the normal Price. Add one line for each way to sell, e.g. gram and kg)"
+                name: units
+                widget: list
+                required: false
+                label_singular: unit
+                summary: "{{fields.unit}} - {{fields.price}}"
+                fields:
+                  - { label: Unit, name: unit, widget: select, options: ["piece", "dozen", "set", "pair", "gram", "kg", "meter", "yard", "inch"] }
+                  - { label: "Price for 1 of this unit", name: price, widget: number, value_type: float, min: 0 }
+                  - { label: "Sale price for 1 unit (optional, must be lower)", name: salePrice, widget: number, value_type: float, min: 0, required: false }
+                  - { label: "Smallest amount a customer can order", name: min, widget: number, value_type: float, min: 0, default: 1 }
+                  - { label: "Step (how much + and - change it. e.g. 50 for gram, 0.5 for kg, 1 for piece)", name: step, widget: number, value_type: float, min: 0, default: 1 }
               - { label: Photo, name: img, widget: image, required: false }
               - label: "More photos (optional. The Photo above stays the main one; add extra angles here)"
                 name: images
