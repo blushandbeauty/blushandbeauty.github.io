@@ -16,6 +16,8 @@
   .pcat{opacity:.7;margin:0}
   .pprice{font-size:1.6rem;font-weight:700;margin:.4rem 0 1rem}
   .pold{text-decoration:line-through;opacity:.55;font-weight:400;font-size:1.1rem;margin-left:.5rem}
+  .punit{font-size:.8em;font-weight:400;opacity:.7}
+  .pothers{margin:-.6rem 0 1rem;opacity:.75}
   .poff{display:inline-block;background:#d6336c;color:#fff;font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;margin-left:.5rem;vertical-align:middle}
   .pdesc{line-height:1.6;margin:0 0 1.2rem;white-space:pre-line}
   @media (min-width:700px){.pbox{grid-template-columns:1fr 1fr;align-items:start}}
@@ -28,6 +30,7 @@
   .mname{margin:.5rem 0 .1rem;font-weight:600}
   .mprice{margin:0;font-weight:700}
   .mprice .pold{font-size:.85rem}
+  .mprice .punit{font-size:.8rem}
   .pthumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
   .pthumbs button{width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none}
   .pthumbs button.on{border-color:#d6336c}
@@ -50,6 +53,16 @@ const load = name => fetch("content/" + name + ".json").then(r => {
   return r.json();
 });
 
+// Selling units (optional): the first unit in the list is the one shown as the main price.
+const validUnit = u => u && u.unit && u.price !== undefined && u.price !== null && u.price !== "";
+const priceInfo = x => {
+  const U = (x.units || []).find(validUnit);
+  const base = U ? Number(U.price) : x.price;
+  const sale = U ? Number(U.salePrice) : x.salePrice;
+  const on = !!(sale && sale < base);
+  return { U, base, sale, on, final: on ? sale : base };
+};
+
 Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, prods, cats]) => {
   const box = document.getElementById("product");
   const key = new URLSearchParams(location.search).get("p");
@@ -57,11 +70,12 @@ Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, p
   if (!p) { box.textContent = "Sorry, this product was not found."; return; }
 
   const cur = shop.currency || "";
-  const onSale = p.salePrice && p.salePrice < p.price;
-  const finalPrice = onSale ? p.salePrice : p.price;
-  const off = onSale ? Math.round((p.price - p.salePrice) / p.price * 100) : 0;
+  const P = priceInfo(p);
+  const onSale = P.on;
+  const finalPrice = P.final;
+  const off = onSale ? Math.round((P.base - P.sale) / P.base * 100) : 0;
   const number = String(shop.whatsapp || "").replace(/\D/g, "");
-  const msg = "Hi! I’d like to order the " + p.name + " (" + cur + finalPrice + ").\n" + location.href;
+  const msg = "Hi! I’d like to order the " + p.name + " (" + cur + finalPrice + (P.U ? " per " + P.U.unit : "") + ").\n" + location.href;
   const waLink = "https://wa.me/" + number + "?text=" + encodeURIComponent(msg);
 
   document.title = p.name + " | " + (shop.shopName || "");
@@ -99,11 +113,27 @@ Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, p
   const h1 = document.createElement("h1"); h1.textContent = p.name;
   const price = document.createElement("p"); price.className = "pprice";
   price.append(cur + finalPrice);
+  if (P.U) {
+    const un = document.createElement("span"); un.className = "punit"; un.textContent = " per " + P.U.unit;
+    price.append(un);
+  }
   if (onSale) {
-    const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + p.price;
+    const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + P.base;
     const badge = document.createElement("span"); badge.className = "poff"; badge.textContent = off + "% OFF";
     price.append(old, badge);
   }
+
+  // other selling units (if the product has more than one)
+  const others = (p.units || []).filter(validUnit).slice(1).map(u => {
+    const b = Number(u.price), s = Number(u.salePrice);
+    return cur + (s && s < b ? s : b) + " per " + u.unit;
+  });
+  let othersEl = null;
+  if (others.length) {
+    othersEl = document.createElement("p"); othersEl.className = "pothers";
+    othersEl.textContent = "Also available: " + others.join(" · ");
+  }
+
   const desc = document.createElement("p"); desc.className = "pdesc"; desc.textContent = p.desc || p.description || "";
 
   let btn;
@@ -114,7 +144,9 @@ Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, p
     btn.textContent = "Order on WhatsApp"; btn.onclick = () => openOrder(p, shop);
   }
 
-  info.append(cat, h1, price, desc, btn);
+  info.append(cat, h1, price);
+  if (othersEl) info.append(othersEl);
+  info.append(desc, btn);
   box.append(left, info);
 
   // "You may also like": up to 4 other products from the same category
@@ -133,15 +165,16 @@ Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, p
       if (x.img) { const im = document.createElement("img"); im.src = x.img; im.alt = x.name; im.loading = "lazy"; ph.appendChild(im); }
       else ph.textContent = x.emoji || "🎀";
       const nm = document.createElement("p"); nm.className = "mname"; nm.textContent = x.name;
-      const onSale = x.salePrice && x.salePrice < x.price;
-      if (onSale) {
+      const XP = priceInfo(x);
+      if (XP.on) {
         const tag = document.createElement("span"); tag.className = "tag-off";
-        tag.textContent = Math.round((x.price - x.salePrice) / x.price * 100) + "% OFF";
+        tag.textContent = Math.round((XP.base - XP.sale) / XP.base * 100) + "% OFF";
         ph.appendChild(tag);
       }
       const pr = document.createElement("p"); pr.className = "mprice";
-      pr.append(cur + (onSale ? x.salePrice : x.price));
-      if (onSale) { const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + x.price; pr.append(old); }
+      pr.append(cur + XP.final);
+      if (XP.U) { const un = document.createElement("span"); un.className = "punit"; un.textContent = " per " + XP.U.unit; pr.append(un); }
+      if (XP.on) { const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + XP.base; pr.append(old); }
       a.append(ph, nm, pr);
       row.appendChild(a);
     });
