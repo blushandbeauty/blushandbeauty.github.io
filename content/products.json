@@ -81,7 +81,7 @@
           "unit": "gram",
           "price": 55,
           "salePrice": null,
-          "min": 1,
+          "min": 10,
           "step": 10
         }
       ],
