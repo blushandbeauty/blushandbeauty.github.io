@@ -140,15 +140,25 @@ function start(C) {
       else ph.textContent = p.emoji || "🎀";
       const cn = document.createElement("p"); cn.className = "cn"; cn.textContent = p.cat || "";
       const h3 = document.createElement("h3"); h3.textContent = p.name;
-      const onSale = p.salePrice && p.salePrice < p.price;
-      const finalPrice = onSale ? p.salePrice : p.price;
+      // if the product has selling units, the first unit is shown on the card
+      const U = (p.units || []).find(u => u && u.unit && u.price !== undefined && u.price !== null && u.price !== "");
+      const basePrice = U ? Number(U.price) : p.price;
+      const baseSale = U ? Number(U.salePrice) : p.salePrice;
+      const onSale = baseSale && baseSale < basePrice;
+      const finalPrice = onSale ? baseSale : basePrice;
       const pr = document.createElement("p"); pr.className = "price";
       pr.append(cur + finalPrice);
+      if (U) {
+        const un = document.createElement("span"); un.className = "punit";
+        un.textContent = " per " + U.unit;
+        un.style.cssText = "font-size:.8em;opacity:.7";
+        pr.append(un);
+      }
       if (onSale) {
-        const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + p.price;
+        const old = document.createElement("span"); old.className = "pold"; old.textContent = cur + basePrice;
         pr.append(old);
         const tag = document.createElement("span"); tag.className = "tag-off";
-        tag.textContent = Math.round((p.price - p.salePrice) / p.price * 100) + "% OFF";
+        tag.textContent = Math.round((basePrice - baseSale) / basePrice * 100) + "% OFF";
         ph.appendChild(tag);
       }
       let a;
