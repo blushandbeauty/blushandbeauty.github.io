@@ -1,6 +1,28 @@
 {
   "products": [
     {
+      "name": "Gajra",
+      "cat": "Kundon",
+      "price": 55,
+      "salePrice": null,
+      "sizes": [],
+      "units": [
+        {
+          "unit": "gram",
+          "price": 55,
+          "salePrice": null,
+          "min": 1,
+          "step": 10
+        }
+      ],
+      "img": "/images/uploads/kundon1033.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "kundon1033"
+    },
+    {
       "name": "Churi",
       "cat": "Bangles",
       "price": 250,
