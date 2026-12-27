@@ -130,7 +130,7 @@ function start(C) {
    
   function render() {
     const q = query.trim().toLowerCase();
-    const all = C.products.map((p, i) => ({p, i})).filter(({p}) =>
+    const all = (activeCat === "All" ? mixed : C.products).map((p, i) => ({p, i})).filter(({p}) =>
       (activeCat === "All" || p.cat === activeCat) &&
       (!q || (p.name + " " + (p.cat || "")).toLowerCase().includes(q)));
     const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
