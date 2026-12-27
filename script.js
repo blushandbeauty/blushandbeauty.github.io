@@ -186,6 +186,7 @@ function start(C) {
       pa.append(ph, cn, h3, pr);
       t.append(pa, a);
       if (!p.soldOut) t.append(cartButton(p, C));
+      t.append(starsFor(p))
       $("grid").appendChild(t);
     });
 
