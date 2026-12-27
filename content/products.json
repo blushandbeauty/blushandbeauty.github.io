@@ -1,58 +1,6 @@
 {
   "products": [
     {
-      "name": "Bohor Beni",
-      "cat": "Hair bands",
-      "price": 120,
-      "salePrice": null,
-      "sizes": [],
-      "sizePrices": [
-        {
-          "size": "10",
-          "price": 120,
-          "salePrice": null
-        },
-        {
-          "size": "14",
-          "price": 180,
-          "salePrice": null
-        }
-      ],
-      "units": [],
-      "img": "/images/uploads/bohor beni 2.jpeg",
-      "images": [],
-      "emoji": "",
-      "soldOut": false,
-      "desc": "",
-      "code": ""
-    },
-    {
-      "name": "Bohor Beni",
-      "cat": "Hair bands",
-      "price": 120,
-      "salePrice": null,
-      "sizes": [],
-      "sizePrices": [
-        {
-          "size": "10 Inch",
-          "price": 120,
-          "salePrice": null
-        },
-        {
-          "size": "14 Inch",
-          "price": 180,
-          "salePrice": null
-        }
-      ],
-      "units": [],
-      "img": "/images/uploads/WhatsApp Image 2026-12-27 at 13..jpeg",
-      "images": [],
-      "emoji": "",
-      "soldOut": false,
-      "desc": "",
-      "code": ""
-    },
-    {
       "name": "Churi",
       "cat": "Bangles",
       "price": 250,
@@ -110,6 +58,58 @@
       "soldOut": false,
       "desc": "",
       "code": "churi1029"
+    },
+    {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
+          "size": "10",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/bohor beni 2.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
+    },
+    {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
+          "size": "10 Inch",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14 Inch",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/WhatsApp Image 2026-12-27 at 13..jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
     },
     {
       "name": "Custom Hairband: Made Just for You",
