@@ -63,7 +63,7 @@ const priceInfo = x => {
   return { U, base, sale, on, final: on ? sale : base };
 };
 
-Promise.all([load("shop"), load("products"), load("categories")]).then(([shop, prods, cats]) => {
+Promise.all([load("shop"), loadProducts(), load("categories")]).then(([shop, prods, cats]) => {
   const box = document.getElementById("product");
   const key = new URLSearchParams(location.search).get("p");
   const p = (prods.products || []).find(x => (x.code || x.name) === key);
