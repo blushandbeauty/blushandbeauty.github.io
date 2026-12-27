@@ -148,6 +148,7 @@ Promise.all([load("shop"), loadProducts(), load("categories")]).then(([shop, pro
   info.append(cat, h1, price);
   if (othersEl) info.append(othersEl);
   info.append(desc, btn);
+  if (!p.soldOut) info.append(cartButton(p, shop));
   box.append(left, info);
 
   // "You may also like": up to 4 other products from the same category
