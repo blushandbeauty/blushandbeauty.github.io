@@ -11,6 +11,7 @@ let allRatings;
 function starsFor(p) {
   const el = document.createElement("div");
   el.style.color = "var(--rose)";
+  el.style.marginTop = "14px";
   allRatings = allRatings || rpc("get_ratings").catch(() => []);
   allRatings.then(list => {
     const r = list.find(x => x.code === p.code);
