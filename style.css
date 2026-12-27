@@ -163,3 +163,8 @@ button.btn{cursor:pointer;font:inherit}
 
 
 .qty .qin { width: 90px; text-align: center; font: inherit; padding: 8px; border: 1px solid #ddd; border-radius: 10px; }
+
+#loader{position:fixed;inset:0;z-index:999;background:#fff;display:flex;align-items:center;justify-content:center;animation:loaderOff 0s 6s forwards}
+#loader::after{content:"";width:44px;height:44px;border-radius:50%;border:4px solid #F1E4EC;border-top-color:#A8456B;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes loaderOff{to{visibility:hidden}}
