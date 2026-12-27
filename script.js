@@ -87,11 +87,14 @@ function start(C) {
   if (C.aboutPhoto) { const im = document.createElement("img"); im.src = C.aboutPhoto; im.alt = C.owner; $("aboutPic").textContent = ""; $("aboutPic").appendChild(im); }
   else { $("aboutPic").style.display = "none"; document.querySelector(".about-grid").classList.add("nophoto"); }
 
-  // hero collage from the first three products
-  C.products.slice(0, 3).forEach((p, i) => {
+    // front page pictures: chosen in the CMS, otherwise the first three products
+  const d3 = C.display || {};
+  [d3.photo1, d3.photo2, d3.photo3].forEach((photo, i) => {
+    const p = C.products[i] || {};
+    const src = photo || p.img;
     const d = document.createElement("div");
     d.className = "m"; d.style.background = ["#fff", "#E8EEEA", "#EBD3DB"][i];
-    if (p.img) { const im = document.createElement("img"); im.src = p.img; im.alt = ""; d.appendChild(im); }
+    if (src) { const im = document.createElement("img"); im.src = src; im.alt = ""; d.appendChild(im); }
     else d.textContent = p.emoji || "🎀";
     $("mosaic").appendChild(d);
   });
