@@ -31,10 +31,11 @@ const FALLBACK = {
   ]
 };
 
-Promise.all([load("shop"), load("categories"), load("products")])
-  .then(([shop, cats, prods]) => start(Object.assign({}, shop, {
+Promise.all([load("shop"), load("categories"), loadProducts(), load("display").catch(() => ({}))])
+  .then(([shop, cats, prods, display]) => start(Object.assign({}, shop, {
     categories: cats.categories || [],
-    products: prods.products || []
+    products: prods.products || [],
+    display: display
   })))
   .catch(() => {
     if (location.protocol === "file:") {
