@@ -8,6 +8,32 @@
       "sizes": [],
       "sizePrices": [
         {
+          "size": "10",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/bohor beni 2.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
+    },
+    {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
           "size": "10 Inch",
           "price": 120,
           "salePrice": null
