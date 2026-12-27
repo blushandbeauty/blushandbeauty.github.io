@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate your product</title>
+<style>body{font-family:sans-serif;text-align:center;padding:3rem 1rem}button{font-size:2.6rem;border:0;background:none;color:#A8456B;cursor:pointer}</style>
+<h2 id="msg">Loading…</h2>
+<div id="stars"></div>
+<script src="ratings.js"></script>
+<script>
+const t = new URLSearchParams(location.search).get("t") || "";
+const msg = document.getElementById("msg"), box = document.getElementById("stars");
+const fail = () => msg.textContent = "Something went wrong. Please try again later.";
+rpc("link_product", { t }).then(product => {
+  if (!product) return msg.textContent = "This link is invalid or already used.";
+  msg.textContent = "How many stars for your product?";
+  for (let s = 1; s <= 5; s++) {
+    const b = document.createElement("button");
+    b.textContent = "☆";
+    b.setAttribute("aria-label", s + " stars");
+    b.onclick = () => {
+      [...box.children].forEach((c, i) => { c.textContent = i < s ? "★" : "☆"; c.disabled = true; });
+      rpc("submit_rating", { t, s }).then(ok => msg.textContent = ok ? "Thank you for your rating!" : "This link was already used.").catch(fail);
+    };
+    box.append(b);
+  }
+}).catch(fail);
+</script>
