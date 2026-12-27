@@ -1,0 +1,74 @@
+{
+  "products": [
+    {
+      "name": "Long Overcoat",
+      "cat": "Girls Overcoat",
+      "price": 999,
+      "salePrice": 750,
+      "sizes": [
+        "Body 38",
+        "Body 40",
+        "Body 42",
+        "Body 44",
+        "Body 46"
+      ],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/overcoat1000.jpeg",
+      "images": [
+        "/images/uploads/overcoat1000(1).jpeg"
+      ],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "overcoat1000"
+    },
+    {
+      "name": "Semi long coat",
+      "cat": "Girls Overcoat",
+      "price": 999,
+      "salePrice": 750,
+      "sizes": [
+        "Body 38",
+        "Body 40",
+        "Body 42",
+        "Body 44",
+        "Body 46"
+      ],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/WhatsApp Image 2026-11-22 at 20.07.54.jpeg",
+      "images": [
+        "/images/uploads/WhatsApp Image 2026-11-22 at 20.07.53.jpeg",
+        "/images/uploads/WhatsApp Image 2026-11-22 at 20.44.18.jpeg"
+      ],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "overcoat1002"
+    },
+    {
+      "name": "Semi long coat",
+      "cat": "Girls Overcoat",
+      "price": 999,
+      "salePrice": 750,
+      "sizes": [
+        "Body 38",
+        "Body 40",
+        "Body 42",
+        "Body 44",
+        "Body 46"
+      ],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/overcoat1001.jpeg",
+      "images": [
+        "/images/uploads/overcoat1001(1).jpeg"
+      ],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "overcoat1001"
+    }
+  ]
+}
