@@ -121,7 +121,13 @@ function start(C) {
     };
     catBox.appendChild(b);
   });
-
+  // mixed-up copy of the products, used only in "All"
+  const mixed = C.products.slice();
+  for (let i = mixed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+  }
+   
   function render() {
     const q = query.trim().toLowerCase();
     const all = C.products.map((p, i) => ({p, i})).filter(({p}) =>
