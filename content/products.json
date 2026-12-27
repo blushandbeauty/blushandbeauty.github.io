@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
+          "size": "10 Inch",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14 Inch",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/WhatsApp Image 2026-12-27 at 13..jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
+    },
+    {
       "name": "Churi",
       "cat": "Bangles",
       "price": 250,
@@ -10,6 +36,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1012.jpeg",
       "images": [],
@@ -30,6 +57,7 @@
         "Body 44",
         "Body 46"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/overcoat1000.jpeg",
       "images": [
@@ -46,6 +74,7 @@
       "price": 150,
       "salePrice": null,
       "sizes": [],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1029.jpeg",
       "images": [
@@ -62,6 +91,7 @@
       "price": 290,
       "salePrice": null,
       "sizes": [],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/hairband1030.jpeg",
       "images": [],
@@ -76,6 +106,7 @@
       "price": 55,
       "salePrice": null,
       "sizes": [],
+      "sizePrices": [],
       "units": [
         {
           "unit": "gram",
@@ -100,6 +131,7 @@
       "sizes": [
         "Every size is available."
       ],
+      "sizePrices": [],
       "units": [
         {
           "unit": "dozen",
@@ -122,6 +154,7 @@
       "price": 150,
       "salePrice": null,
       "sizes": [],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1030.jpeg",
       "images": [],
@@ -136,6 +169,7 @@
       "price": 150,
       "salePrice": null,
       "sizes": [],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1028.jpeg",
       "images": [
@@ -156,6 +190,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1027.jpeg",
       "images": [],
@@ -174,6 +209,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1026.jpeg",
       "images": [],
@@ -192,6 +228,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1025.jpeg",
       "images": [],
@@ -210,6 +247,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1024.jpeg",
       "images": [],
@@ -228,6 +266,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1023.jpeg",
       "images": [],
@@ -246,6 +285,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1022.jpeg",
       "images": [],
@@ -264,6 +304,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1021.jpeg",
       "images": [],
@@ -282,6 +323,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1020.jpeg",
       "images": [],
@@ -300,6 +342,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1019.jpeg",
       "images": [],
@@ -318,6 +361,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1018.jpeg",
       "images": [],
@@ -336,6 +380,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1017.jpeg",
       "images": [],
@@ -354,6 +399,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1016.jpeg",
       "images": [],
@@ -372,6 +418,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1015.jpeg",
       "images": [],
@@ -390,6 +437,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1014.jpeg",
       "images": [],
@@ -408,6 +456,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1013.jpeg",
       "images": [],
@@ -426,6 +475,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1011.jpeg",
       "images": [],
@@ -444,6 +494,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1010.jpeg",
       "images": [],
@@ -462,6 +513,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1009.jpeg",
       "images": [],
@@ -480,6 +532,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1008.jpeg",
       "images": [],
@@ -498,6 +551,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1007.jpeg",
       "images": [],
@@ -516,6 +570,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1006.jpeg",
       "images": [],
@@ -534,6 +589,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1005.jpeg",
       "images": [],
@@ -552,6 +608,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1004.jpeg",
       "images": [
@@ -573,6 +630,7 @@
         "26",
         "28"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/churi1003.jpeg",
       "images": [
@@ -596,6 +654,7 @@
         "Body 44",
         "Body 46"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/WhatsApp Image 2026-11-22 at 20.07.54.jpeg",
       "images": [
@@ -619,6 +678,7 @@
         "Body 44",
         "Body 46"
       ],
+      "sizePrices": [],
       "units": [],
       "img": "/images/uploads/overcoat1001.jpeg",
       "images": [
