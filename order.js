@@ -233,3 +233,20 @@ function openOrder(p, shop) {
   document.body.style.overflow = "hidden";
   update();
 }
+const PRODUCT_FILES = [
+  ["bangles", "Bangles"],
+  ["hair-bands", "Hair bands"],
+  ["hair-clips", "Hair Clips"],
+  ["girls-overcoat", "Girls Overcoat"],
+  ["kundon", "Kundon"],
+  ["flowers-bouquet", "Flowers Bouquet"],
+  ["other", ""]
+];
+
+function loadProducts() {
+  return Promise.all(PRODUCT_FILES.map(([file, cat]) =>
+    fetch("content/products/" + file + ".json")
+      .then(r => { if (!r.ok) throw new Error(file); return r.json(); })
+      .then(d => (d.products || []).map(p => Object.assign({}, p, { cat: p.cat || cat })))
+  )).then(lists => ({ products: [].concat(...lists) }));
+}
