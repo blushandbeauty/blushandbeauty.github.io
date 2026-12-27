@@ -47,21 +47,25 @@ collections:
               - { label: Logo or photo (optional), name: logo, widget: image, required: false }
               - { label: Hide this category (also hides its products), name: hidden, widget: boolean, default: false, required: false }
 
-      - name: products
-        label: Products
-        file: content/products.json
-        fields:
+  - name: products
+    label: Products
+    files:
+      - name: bangles
+        label: Bangles
+        file: content/products/bangles.json
+        fields: &product_list
           - label: Products
             name: products
             widget: list
             label_singular: product
             add_to_top: true
-            summary: "{{fields.name}} - {{fields.cat}}"
+            summary: "{{fields.name}}"
             fields:
               - { label: Product name, name: name, widget: string }
-              - label: Category
+              - label: "Category (leave empty to use this section's category)"
                 name: cat
                 widget: relation
+                required: false
                 collection: shop
                 file: categories
                 search_fields: ["categories.*.name"]
@@ -106,3 +110,38 @@ collections:
               - { label: Sold out, name: soldOut, widget: boolean, default: false, required: false }
               - { label: Description (size, material, colours, etc.), name: desc, widget: text, required: false }
               - { label: "Product code (short, no spaces, e.g. scrunchie-01. Set once, never change it)", name: code, widget: string, required: false }
+      - name: hair-bands
+        label: Hair bands
+        file: content/products/hair-bands.json
+        fields: *product_list
+      - name: hair-clips
+        label: Hair Clips
+        file: content/products/hair-clips.json
+        fields: *product_list
+      - name: girls-overcoat
+        label: Girls Overcoat
+        file: content/products/girls-overcoat.json
+        fields: *product_list
+      - name: kundon
+        label: Kundon
+        file: content/products/kundon.json
+        fields: *product_list
+      - name: flowers-bouquet
+        label: Flowers Bouquet
+        file: content/products/flowers-bouquet.json
+        fields: *product_list
+      - name: other
+        label: Other (new categories)
+        file: content/products/other.json
+        fields: *product_list
+
+  - name: display
+    label: Front display
+    files:
+      - name: front
+        label: Front page pictures
+        file: content/display.json
+        fields:
+          - { label: "Picture 1 (big)", name: photo1, widget: image, required: false }
+          - { label: "Picture 2", name: photo2, widget: image, required: false }
+          - { label: "Picture 3", name: photo3, widget: image, required: false }
