@@ -1,0 +1,53 @@
+{
+  "products": [
+    {
+      "name": "Hair clip",
+      "cat": "Hair Clips",
+      "price": 150,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/churi1029.jpeg",
+      "images": [
+        "/images/uploads/churi1029(1).jpeg"
+      ],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "churi1029"
+    },
+    {
+      "name": "Hair clip",
+      "cat": "Hair Clips",
+      "price": 150,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/churi1030.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "churi1030"
+    },
+    {
+      "name": "Hair clip",
+      "cat": "Hair Clips",
+      "price": 150,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/churi1028.jpeg",
+      "images": [
+        "/images/uploads/churi1028(1).jpeg"
+      ],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "churi1028"
+    }
+  ]
+}

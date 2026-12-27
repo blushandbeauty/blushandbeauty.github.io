@@ -1,0 +1,71 @@
+{
+  "products": [
+    {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
+          "size": "10 Inch",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14 Inch",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/bohor beni 2.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
+    },
+    {
+      "name": "Bohor Beni",
+      "cat": "Hair bands",
+      "price": 120,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [
+        {
+          "size": "10 Inch",
+          "price": 120,
+          "salePrice": null
+        },
+        {
+          "size": "14 Inch",
+          "price": 180,
+          "salePrice": null
+        }
+      ],
+      "units": [],
+      "img": "/images/uploads/WhatsApp Image 2026-12-27 at 13..jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": ""
+    },
+    {
+      "name": "Custom Hairband: Made Just for You",
+      "cat": "Hair bands",
+      "price": 290,
+      "salePrice": null,
+      "sizes": [],
+      "sizePrices": [],
+      "units": [],
+      "img": "/images/uploads/hairband1030.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "Make it yours! 💕 This handmade hairband is designed the way you like it. Pick your favorite colors, add a name or a small charm, and we'll make it just for you.",
+      "code": "hairband1031"
+    }
+  ]
+}
