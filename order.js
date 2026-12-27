@@ -1,6 +1,7 @@
 /* Order popup. Used by index.html (through script.js) and by product.html.
-   Products can have optional "units" (piece, dozen, gram, kg...) with their own price.
-   Products without units work exactly as before (Price x quantity). */
+   Products can have optional "units" (piece, dozen, gram, kg...) with their own price,
+   and optional "sizePrices" (a different price for each size).
+   Products without these work exactly as before (Price x quantity). */
 function openOrder(p, shop) {
   const cur = shop.currency || "";
   const num = (v, d) => (v === undefined || v === null || v === "") ? d : Number(v);
@@ -73,13 +74,26 @@ function openOrder(p, shop) {
   row.append(pic, pt);
   box.appendChild(row);
 
-  // size (only if this product has sizes)
+  // size (with its own price if "Sizes with different prices" is filled)
   let sizeSel = null;
-  if (sizes.length) {
+  const sized = (p.sizePrices || []).filter(s => s && s.size && Number(s.price) > 0);
+  const list = sized.length ? sized.map(s => s.size) : sizes;
+  if (list.length) {
     sizeSel = el("select");
     sizeSel.append(new Option("Choose size", ""));
-    sizes.forEach(s => sizeSel.append(new Option(s, s)));
+    list.forEach((name, i) => sizeSel.append(new Option(
+      sized.length ? name + " (" + cur + fmt(priceOf(sized[i])) + ")" : name, name)));
     box.appendChild(field("Size", sizeSel));
+  }
+  if (sized.length) {
+    opts.splice(1); // size prices use only one selling unit
+    const lowest = Math.min(...sized.map(priceOf));
+    cu.price = lowest;
+    sizeSel.onchange = () => {
+      const s = sized[sizeSel.selectedIndex - 1];
+      cu.price = s ? priceOf(s) : lowest;
+      update();
+    };
   }
 
   // choose unit (only if this product has more than one selling unit)
