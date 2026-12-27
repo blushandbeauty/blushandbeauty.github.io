@@ -240,7 +240,7 @@ function start(C) {
    
   $("clear").onclick = () => { $("q").value = ""; query = ""; page = 1; $("clear").hidden = true; render(); $("q").focus(); };
   render();
-
+  hideLoader();
   const full = u => /^https?:\/\//i.test(u) ? u : "https://" + u;
   const ICONS = {
     Facebook: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#1877F2" d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.6H7.7V14h2.6v8z"/></svg>',
@@ -258,4 +258,19 @@ function start(C) {
     a.innerHTML = ICONS[name];
     $("links").appendChild(a);
   });
+}
+function hideLoader() {
+  setTimeout(() => {
+    const visible = [...document.images].filter(im => {
+      const r = im.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    });
+    Promise.race([
+      Promise.all(visible.map(im => im.decode().catch(() => {}))),
+      new Promise(done => setTimeout(done, 3000))
+    ]).then(() => {
+      const l = document.getElementById("loader");
+      if (l) l.remove();
+    });
+  }, 100);
 }
