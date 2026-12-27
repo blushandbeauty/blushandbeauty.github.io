@@ -149,7 +149,11 @@ Promise.all([load("shop"), loadProducts(), load("categories")]).then(([shop, pro
   info.append(cat, h1, price);
   if (othersEl) info.append(othersEl);
   info.append(desc, btn);
-  if (!p.soldOut) info.append(cartButton(p, shop));
+  if (!p.soldOut) {
+    const cb = cartButton(p, shop);
+    cb.style.marginLeft = "10px";
+    info.append(cb);
+  }
   info.append(starsFor(p));
   box.append(left, info);
 
