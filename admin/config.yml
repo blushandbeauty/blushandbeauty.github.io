@@ -74,6 +74,16 @@ collections:
                 widget: list
                 required: false
                 field: { label: Size, name: size, widget: string }
+              - label: "Sizes with different prices (optional)"
+                name: sizePrices
+                widget: list
+                required: false
+                label_singular: size
+                summary: "{{fields.size}} - {{fields.price}}"
+                fields:
+                  - { label: Size, name: size, widget: string }
+                  - { label: Price, name: price, widget: number, value_type: int, min: 0 }
+                  - { label: "Sale price (optional)", name: salePrice, widget: number, value_type: int, min: 0, required: false }
               - label: "Selling units (optional. Leave empty to sell by piece with the normal Price. Add one line for each way to sell, e.g. gram and kg)"
                 name: units
                 widget: list
