@@ -127,7 +127,7 @@ async function openCart() {
     if (!lines.length) m = "Your cart is empty.";
     else if (lines.some(l => l.needSize && !l.size)) m = "Please choose a size for every item that has sizes.";
     else if (!name.value.trim()) m = "Please write your name.";
-    else if (!/^(\+?88)?01\d{9}$/.test(ph)) m = "Please write a valid mobile number.";
+    else if (!/^(\+?88)?01\d{9}$/.test(ph)) m = "Please write a valid WhatsApp number.";
     else if (!zone.value) m = "Please choose your district.";
     else if (!addr.value.trim()) m = "Please write your delivery address.";
     err.textContent = m;
