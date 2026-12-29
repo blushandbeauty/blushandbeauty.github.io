@@ -121,26 +121,39 @@ async function openCart() {
   }
   zone.onchange = total;
 
-  send.onclick = () => {
+ send.onclick = () => {
     const ph = phone.value.replace(/[\s-]/g, "");
     let m = "";
     if (!lines.length) m = "Your cart is empty.";
-    else if (lines.some(l => l.needSize && !l.size)) m = "Please choose a size for every item that has sizes.";
+    else if (lines.some(l => l.needSize && !l.size)) m = "Please choose a size.";
     else if (!name.value.trim()) m = "Please write your name.";
     else if (!/^(\+?88)?01\d{9}$/.test(ph)) m = "Please write a valid WhatsApp number.";
     else if (!zone.value) m = "Please choose your district.";
     else if (!addr.value.trim()) m = "Please write your delivery address.";
     err.textContent = m;
     if (m) return;
-    const text = ["Hi! I’d like to place an order.", ""]
-      .concat(lines.map((l, i) => (i + 1) + ". " + l.p.name + (l.p.code ? " [" + l.p.code + "]" : "") +
-        (l.size ? ", size " + l.size : "") + " × " + l.qty + " " + l.unit + " = " + cur + l.total))
-      .concat("", sum.textContent, "", "Name: " + name.value.trim(), "Mobile: " + ph, "Address: " + addr.value.trim(),
-        note.value.trim() ? "Note: " + note.value.trim() : "");
-    window.open("https://wa.me/" + String(shop.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text.join("\n")), "_blank");
+    sessionStorage.setItem("bb-draft", JSON.stringify({
+      items: lines.map(l => ({ name: l.p.name, code: l.p.code || "", size: l.size, qty: l.qty, unit: l.unit, total: l.total })),
+      name: name.value.trim(), phone: ph, zone: zone.value, address: addr.value.trim(), note: note.value.trim(),
+      sub: lines.reduce((s, l) => s + l.total, 0), fee: fees[zone.value]
+    }));
+    location.href = "order.html#pay";
   };
 
   document.body.appendChild(ovl);
   document.body.style.overflow = "hidden";
   draw();
+}
+
+const wt = document.getElementById("waTop");
+if (wt) {
+  const icon = d => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+  const group = make("div"); group.style.cssText = "display:flex;gap:.4rem";
+  const c = make("button", "btn sm"), o = make("a", "btn sm");
+  wt.before(group); group.append(wt, c, o);
+  wt.innerHTML = icon("M3 21l1.7-5A9 9 0 1 1 8 19.3zM9 9c0 3 3 6 6 6");
+  c.innerHTML = icon("M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01");
+  o.innerHTML = icon("M4 8l8-5 8 5v8l-8 5-8-5zM4 8l8 5 8-5M12 13v8");
+  wt.setAttribute("aria-label", "WhatsApp help"); c.setAttribute("aria-label", "Cart"); o.setAttribute("aria-label", "My orders");
+  c.type = "button"; c.onclick = openCart; o.href = "order.html#orders";
 }
