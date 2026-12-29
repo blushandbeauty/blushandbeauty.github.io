@@ -148,7 +148,7 @@ Promise.all([load("shop"), loadProducts(), load("categories")]).then(([shop, pro
 
   info.append(cat, h1, price);
   if (othersEl) info.append(othersEl);
-  info.append(desc, btn);
+  info.append(desc); if (p.soldOut) info.append(btn);
   if (!p.soldOut) {
     const cb = cartButton(p, shop);
     cb.style.marginLeft = "10px";
