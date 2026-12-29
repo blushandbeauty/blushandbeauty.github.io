@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order | Blush and Beauty</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:560px;margin:auto;padding:1rem}
+.card{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.8rem 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:.4rem;border-bottom:1px solid var(--line);text-align:left}
+.btn{margin:.3rem .3rem .3rem 0}
+@media print{body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;top:0;left:0;width:100%;border:0}}
+</style>
+</head>
+<body>
+<main><a href="index.html">← Back to shop</a><div id="app"></div></main>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxSxF4o48xyx7wQiFN5TPUQZWSCkdX8TL3xa2yzZRGJCqr79tN5trrUDzaZb1vS_mf6/exec";
+const app = document.getElementById("app");
+const get = (s, k, d) => { try { return JSON.parse(s.getItem(k)) || d; } catch (e) { return d; } };
+const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const orders = () => get(localStorage, "bb-orders", []);
+const draft = () => get(sessionStorage, "bb-draft", null);
+const tk = n => "TK " + Math.round(n * 100) / 100;
+const table = o => `<table><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>${o.items.map(i =>
+  `<tr><td>${esc(i.name)} ${esc(i.size)}<br><small>${esc(i.code)}</small></td><td>${i.qty} ${esc(i.unit)}</td><td>${tk(i.total / i.qty)}</td><td>${tk(i.total)}</td></tr>`).join("")}</table>
+  <p>Subtotal: ${tk(o.sub)}<br>Delivery: ${tk(o.fee)}<br><b>Total: ${tk(o.sub + o.fee)}</b></p>`;
+const who = o => `<p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}<br>${esc(o.note)}</p>`;
+
+function popup(text) {
+  const d = document.createElement("div");
+  d.className = "ovl";
+  d.innerHTML = `<div class="obox"><h2>${esc(text)}</h2><button class="btn">OK</button></div>`;
+  d.querySelector("button").onclick = () => d.remove();
+  document.body.appendChild(d);
+}
+
+function show() {
+  const [page, no] = location.hash.slice(1).split("/");
+  const d = draft(), o = orders().find(x => x.no === no);
+  if (page === "orders") {
+    app.innerHTML = "<h2>My orders</h2>" + (orders().map(x =>
+      `<div class="card"><a href="#order/${x.no}">${x.no}</a><br>${x.date} · ${tk(x.sub + x.fee)}</div>`).join("") || "<p>No orders yet.</p>");
+  } else if (o) {
+    app.innerHTML = `${page === "done" ? "<h2>✅ Thank you for your order!</h2><p>We will contact you on WhatsApp to confirm.</p>" : ""}
+      <div class="card">Order number: <b>${o.no}</b><br>Payment: Cash on Delivery<br>Status: <b id="st">Pending</b><br>Placed on: ${o.date}</div>
+      <button class="btn" id="vi">View invoice</button> <a class="btn ghost" href="index.html">Continue shopping</a>
+      <div class="card" id="inv" hidden><h2>Blush and Beauty</h2><p>INVOICE ${o.no}<br>${o.date}</p>${who(o)}${table(o)}<p>Payment: Cash on Delivery</p></div>
+      <button class="btn" id="pr" hidden>Print / Save as PDF</button>`;
+    vi.onclick = () => { inv.hidden = pr.hidden = false; };
+    pr.onclick = () => window.print();
+    fetch(API + "?no=" + o.no).then(r => r.json()).then(r => { if (r.status) st.textContent = r.status; }).catch(() => {});
+  } else if (!d) {
+    app.innerHTML = "<p>Please add products to your cart first.</p>";
+  } else if (page === "review") {
+    app.innerHTML = `<h2>Check your order</h2><div class="card">${who(d)}${table(d)}Payment: Cash on Delivery</div>
+      <a class="btn ghost" href="#pay">Back</a> <button class="btn" id="go">Place order</button>`;
+    go.onclick = place;
+  } else {
+    app.innerHTML = `<h2>Payment method</h2><div class="card"><label><input type="radio" checked> <b>Cash on Delivery</b><br>Pay when you receive</label></div>
+      <a class="btn" href="#review">Continue</a>`;
+  }
+  scrollTo(0, 0);
+}
+
+async function place() {
+  const d = draft(), b = document.getElementById("go");
+  b.disabled = true; b.textContent = "Placing...";
+  d.no = d.no || "BB-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+  sessionStorage.setItem("bb-draft", JSON.stringify(d));
+  try {
+    const r = await (await fetch(API, { method: "POST", body: JSON.stringify(d) })).json();
+    if (!r.ok) throw 0;
+    d.date = new Date().toLocaleString("en-GB");
+    localStorage.setItem("bb-orders", JSON.stringify([d, ...orders()]));
+    localStorage.removeItem("bb-cart");
+    sessionStorage.removeItem("bb-draft");
+    location.hash = "done/" + d.no;
+    popup("Your order has been placed!");
+  } catch (e) {
+    b.disabled = false; b.textContent = "Place order";
+    popup("Order not placed. Check your internet and try again.");
+  }
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
