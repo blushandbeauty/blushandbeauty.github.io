@@ -125,6 +125,7 @@ async function openCart() {
     const ph = phone.value.replace(/[\s-]/g, "");
     let m = "";
     if (!lines.length) m = "Your cart is empty.";
+    else if (lines.reduce((s, l) => s + l.total, 0) < 150) m = "Minimum order is TK 150 (without delivery charge). Please add more products.";
     else if (lines.some(l => l.needSize && !l.size)) m = "Please choose a size.";
     else if (!name.value.trim()) m = "Please write your name.";
     else if (!/^(\+?88)?01\d{9}$/.test(ph)) m = "Please write a valid WhatsApp number.";
