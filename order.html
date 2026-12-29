@@ -16,7 +16,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:.4rem;border-bottom:1px 
 <body>
 <main><a href="index.html">← Back to shop</a><div id="app"></div></main>
 <script>
-const API = "https://script.google.com/macros/s/AKfycbxSxF4o48xyx7wQiFN5TPUQZWSCkdX8TL3xa2yzZRGJCqr79tN5trrUDzaZb1vS_mf6/exec";
+const API = "https://script.google.com/macros/s/AKfycbyy-JTul_m6PXyIp5uSdlw70LEvmhlUKy_YSrQ_I6AJ6qS3q4NKpXYt2K2lT8b6lOmY/exec";
 const app = document.getElementById("app");
 const get = (s, k, d) => { try { return JSON.parse(s.getItem(k)) || d; } catch (e) { return d; } };
 const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
