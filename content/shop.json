@@ -10,9 +10,12 @@
   "instagram": "",
   "facebook": "https://www.facebook.com/mimbhuiyan082",
   "currency": "TK",
+  "deliveryInside": 120,
+  "deliveryOutside": 150,
+  "paymentNote": "",
   "perks": [
     "Handmade in small batches",
-    "Order on WhatsApp",
+    "Cash on Delivery",
     "Gift packing on request"
   ],
   "notes": [
@@ -20,7 +23,6 @@
     "Charge : In Sylhet- 120TK,",
     "Outside Sylhet- 150TK.",
     "Payment: Cash on Delivery.",
-    "Orders are taken only through this WhatsApp number and our Facebook page.",
     "Every piece is handmade, so small differences are normal and colours may look slightly different on your screen."
   ]
 }
