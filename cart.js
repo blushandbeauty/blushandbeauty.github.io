@@ -54,7 +54,7 @@ async function openCart() {
     return input;
   };
   const name = field("Your name", make("input"));
-  const phone = field("Mobile number", make("input"));
+  const phone = field("WhatsApp number", make("input"));
   phone.type = "tel"; phone.placeholder = "01XXXXXXXXX";
   const zone = field("District", make("select"));
   const fees = { in: Number(shop.deliveryInside ?? 120), out: Number(shop.deliveryOutside ?? 150) };
@@ -63,7 +63,7 @@ async function openCart() {
     new Option("Outside Sylhet (" + cur + fees.out + ")", "out"));
   const addr = field("Delivery address", make("textarea"));
   const note = field("Note (optional)", make("input"));
-  const send = make("button", "btn osend", "Send order on WhatsApp");
+  const send = make("button", "btn osend", "Continue to payment");
   send.type = "button";
   box.append(sum);
   if (shop.paymentNote) box.append(make("p", "opay", shop.paymentNote));
