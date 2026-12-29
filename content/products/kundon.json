@@ -10,7 +10,7 @@
       "units": [
         {
           "unit": "gram",
-          "price": 55,
+          "price": 5.5,
           "salePrice": null,
           "min": 10,
           "step": 10
