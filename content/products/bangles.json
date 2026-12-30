@@ -17,8 +17,8 @@
           "unit": "pair",
           "price": 100,
           "salePrice": null,
-          "min": 1,
-          "step": 1
+          "min": 2,
+          "step": 2
         }
       ],
       "img": "/images/uploads/poddochuri1.jpeg",
