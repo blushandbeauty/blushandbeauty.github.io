@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "name": "Poddo Churi",
+      "cat": "Bangles",
+      "price": 100,
+      "salePrice": null,
+      "sizes": [
+        "24",
+        "26",
+        "28",
+        "30"
+      ],
+      "sizePrices": [],
+      "units": [
+        {
+          "unit": "pair",
+          "price": 100,
+          "salePrice": null,
+          "min": 1,
+          "step": 1
+        }
+      ],
+      "img": "/images/uploads/poddochuri1.jpeg",
+      "images": [],
+      "emoji": "",
+      "soldOut": false,
+      "desc": "",
+      "code": "poddochuri1"
+    },
+    {
       "name": "Churi",
       "cat": "Bangles",
       "price": 250,
